@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Codex Options</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body class="page">
+    <main>
+      <h1>Debug Options</h1>
+      <section class="card stack">
+        <label class="toggle">
+          <input id="debug-enabled" type="checkbox">
+          <span>Enable debug logging</span>
+        </label>
+        <div class="stack stack-inline">
+          <button id="export" type="button">Export Logs</button>
+          <button id="clear" type="button">Clear Logs</button>
+        </div>
+        <pre id="output">Loading...</pre>
+      </section>
+    </main>
+    <script src="lib/logger.js"></script>
+    <script src="options.js"></script>
+  </body>
+  </html>
+

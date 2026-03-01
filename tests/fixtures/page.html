@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Codex Fixture Page</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: "Segoe UI", sans-serif;
+      }
+
+      body {
+        margin: 0;
+        background: linear-gradient(160deg, #f6f2e8, #dde8f2);
+        min-height: 100vh;
+        color: #192126;
+      }
+
+      main {
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 48px 24px 64px;
+      }
+
+      .card {
+        background: rgba(255, 255, 255, 0.8);
+        border: 1px solid rgba(25, 33, 38, 0.12);
+        border-radius: 18px;
+        padding: 24px;
+        backdrop-filter: blur(8px);
+        box-shadow: 0 12px 30px rgba(25, 33, 38, 0.08);
+      }
+
+      .targets {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 12px;
+        margin-top: 20px;
+      }
+
+      .target {
+        padding: 16px;
+        border-radius: 14px;
+        background: #fffdf7;
+        border: 1px solid #d7c9a9;
+      }
+
+      button {
+        border: 0;
+        border-radius: 999px;
+        padding: 12px 18px;
+        background: #1f5c4a;
+        color: white;
+        font: inherit;
+        cursor: pointer;
+      }
+
+      #status {
+        margin-top: 12px;
+        color: #385469;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="card">
+        <h1>Codex Fixture</h1>
+        <p>content script が対象要素を走査し、popup から再取得できるページです。</p>
+        <button id="add-target" type="button">Add Dynamic Target</button>
+        <p id="status">Ready</p>
+        <div class="targets" id="targets">
+          <article class="target" data-codex-target="alpha">Alpha</article>
+          <article class="target" data-codex-target="beta">Beta</article>
+          <article class="target" data-codex-target="gamma">Gamma</article>
+        </div>
+      </section>
+    </main>
+    <script>
+      const status = document.getElementById("status");
+      const targets = document.getElementById("targets");
+      const button = document.getElementById("add-target");
+
+      button.addEventListener("click", () => {
+        const index = targets.children.length + 1;
+        const article = document.createElement("article");
+        article.className = "target";
+        article.dataset.codexTarget = `dynamic-${index}`;
+        article.textContent = `Dynamic ${index}`;
+        targets.appendChild(article);
+        status.textContent = `Added Dynamic ${index}`;
+      });
+    </script>
+  </body>
+  </html>
+

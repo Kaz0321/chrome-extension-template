@@ -1,0 +1,14 @@
+{
+  "name": "chrome-extension-template",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Minimal MV3 Chrome extension template with Playwright-based debug artifacts",
+  "scripts": {
+    "test:e2e": "node tests/tools/run-playwright.js --config tests/playwright.config.js",
+    "test:e2e:headed": "node tests/tools/run-playwright.js --config tests/playwright.config.js --headed",
+    "serve:fixtures": "node tests/tools/serve-fixtures.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.51.0"
+  }
+}

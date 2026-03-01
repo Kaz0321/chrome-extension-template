@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Codex Popup</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body class="panel">
+    <main>
+      <h1>Codex Debug</h1>
+      <p class="lede">active tab の content script と background の状態を確認します。</p>
+      <div class="stack">
+        <button id="ping" type="button">Ping Content Script</button>
+        <button id="refresh" type="button">Refresh State</button>
+        <a class="link-button" href="options.html" target="_blank" rel="noreferrer">Open Options</a>
+      </div>
+      <section class="card">
+        <h2>Status</h2>
+        <pre id="status">Loading...</pre>
+      </section>
+    </main>
+    <script src="lib/logger.js"></script>
+    <script src="popup.js"></script>
+  </body>
+  </html>
+
